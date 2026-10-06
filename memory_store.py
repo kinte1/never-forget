@@ -1,5 +1,14 @@
 MEMORY_FILE = "data/memories.json"
 import json
+from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
+
+
+model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+
+
+def create_embedding(text):
+    return model.encode(text).tolist()
 
 
 def load_memories():
@@ -9,14 +18,32 @@ def load_memories():
 
 def save_memory(memory):
     memories = load_memories()
-    memories.append(memory)
+    embedding = create_embedding(memory)
+    memories.append({"text": memory, "embedding": embedding})
     with open(MEMORY_FILE, "w") as file:
         json.dump(memories, file, indent=4)
 
 
 def find_memory(question):
     memories = load_memories()
+    question_embedding = create_embedding(question)
+
+    best_memory = None
+    best_score = -1
+
     for memory in memories:
-        if question.lower() in memory.lower():
-            return memory
+        memory_embedding = memory["embedding"]
+
+        score = cosine_similarity(
+            [question_embedding],
+            [memory_embedding]
+        )[0][0]
+
+        if score > best_score:
+            best_score = score
+            best_memory = memory["text"]
+
+    if best_score >= 0.5:
+        return best_memory
+
     return None
