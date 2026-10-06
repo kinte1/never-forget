@@ -4,11 +4,20 @@ from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 
 
-model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+model = None
+
+
+def get_model():
+    global model
+
+    if model is None:
+        model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+
+    return model
 
 
 def create_embedding(text):
-    return model.encode(text).tolist()
+    return get_model().encode(text).tolist()
 
 
 def load_memories():
