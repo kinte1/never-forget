@@ -27,10 +27,18 @@ def load_memories():
 
 def save_memory(memory):
     memories = load_memories()
+
+    for existing_memory in memories:
+        if existing_memory["text"].strip().lower() == memory.strip().lower():
+            return False
+
     embedding = create_embedding(memory)
     memories.append({"text": memory, "embedding": embedding})
+
     with open(MEMORY_FILE, "w") as file:
         json.dump(memories, file, indent=4)
+
+    return True
 
 
 def find_memory(question):

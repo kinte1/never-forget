@@ -12,8 +12,12 @@ while True:
 
     if choice == "1":
         memory = input("What do you want me to remember? ")
-        save_memory(memory)
-        print("Memory saved.")
+        saved = save_memory(memory)
+
+        if saved:
+            print("Memory saved.")
+        else:
+            print("Memory already exists.")
 
     elif choice == "2":
         question = input("What do you want to find? ")
