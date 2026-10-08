@@ -26,7 +26,7 @@ while True:
         if result:
             memory, score = result
             print("Memory found:", memory)
-            print("Similarity score:", score)
+            print("Match score:", round(score * 100, 1), "%")
         else:
             print("No Memory Found.")
 
