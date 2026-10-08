@@ -53,6 +53,6 @@ def find_memory(question):
             best_memory = memory["text"]
 
     if best_score >= 0.5:
-        return best_memory
+        return best_memory, best_score
 
     return None

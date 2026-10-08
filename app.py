@@ -17,13 +17,16 @@ while True:
 
     elif choice == "2":
         question = input("What do you want to find? ")
-        memory = find_memory(question)
+        result = find_memory(question)
 
-        if memory:
+        if result:
+            memory, score = result
             print("Memory found:", memory)
+            print("Similarity score:", score)
         else:
             print("No Memory Found.")
 
     elif choice == "3":
         print("Goodbye!")
         break
+
