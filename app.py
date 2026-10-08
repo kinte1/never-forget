@@ -24,9 +24,16 @@ while True:
         result = find_memory(question)
 
         if result:
-            memory, score = result
-            print("Memory found:", memory)
-            print("Match score:", round(score * 100, 1), "%")
+            found_memory = False
+
+            for score, memory in result[:3]:
+                if score >= 0.5:
+                    print("Memory found:", memory)
+                    print("Match score:", round(score * 100, 1), "%")
+                    found_memory = True
+
+            if not found_memory:
+                print("No Memory Found.")
         else:
             print("No Memory Found.")
 

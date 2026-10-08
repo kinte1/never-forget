@@ -45,8 +45,7 @@ def find_memory(question):
     memories = load_memories()
     question_embedding = create_embedding(question)
 
-    best_memory = None
-    best_score = -1
+    results = []
 
     for memory in memories:
         memory_embedding = memory["embedding"]
@@ -56,11 +55,8 @@ def find_memory(question):
             [memory_embedding]
         )[0][0]
 
-        if score > best_score:
-            best_score = score
-            best_memory = memory["text"]
+        results.append((score, memory["text"]))
 
-    if best_score >= 0.5:
-        return best_memory, best_score
+    results.sort(reverse=True)
 
-    return None
+    return results
