@@ -41,7 +41,9 @@ def save_memory(memory):
     return True
 
 
-def find_memory(question):
+def find_memory(question, limit=3):
+    if limit <= 0:
+        raise ValueError("limit must be greater than 0")
     memories = load_memories()
     question_embedding = create_embedding(question)
 
@@ -59,4 +61,4 @@ def find_memory(question):
 
     results.sort(reverse=True)
 
-    return results
+    return results[:limit]

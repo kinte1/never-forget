@@ -21,12 +21,12 @@ while True:
 
     elif choice == "2":
         question = input("What do you want to find? ")
-        result = find_memory(question)
+        result = find_memory(question, limit=3)
 
         if result:
             found_memory = False
 
-            for score, memory in result[:3]:
+            for score, memory in result:
                 if score >= 0.5:
                     print("Memory found:", memory)
                     print("Match score:", round(score * 100, 1), "%")
