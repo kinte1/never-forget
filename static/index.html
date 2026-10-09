@@ -1,0 +1,67 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Never-Forget | Your Personal Memory Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Never-Forget</h1>
+            <p>Your personal memory assistant</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <h2>Your mind can rest. We've got your memories.</h2>
+            <p>Save the little things now. Find them whenever you need them.</p>
+        </section>
+
+        <section class="panel">
+            <h2>Save a Memory</h2>
+            <p>Tell Never-Forget something you want to remember.</p>
+
+            <form id="save-form">
+                <textarea
+                    id="memory-input"
+                    placeholder="Example: I kept my baby book on top of the cabinet."
+                    required
+                ></textarea>
+
+                <button type="submit">Save Memory</button>
+            </form>
+
+            <p id="save-message" class="message" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Find a Memory</h2>
+            <p>Ask a question in your own words.</p>
+
+            <form id="search-form">
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Example: Where did I keep my baby book?"
+                    required
+                >
+
+                <button type="submit">Search Memories</button>
+            </form>
+
+            <div id="search-results" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Never-Forget — Your memories, easier to find.</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
+```
