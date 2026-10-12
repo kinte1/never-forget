@@ -1,9 +1,18 @@
 
+from datetime import datetime
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from memory_store import find_memory, save_memory
+from reminder_store import (
+    create_reminder,
+    get_reminders,
+    complete_reminder,
+    delete_reminder,
+)
 
 
 app = FastAPI(title="Never-Forget API")
@@ -12,12 +21,18 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
 class MemoryRequest(BaseModel):
-    text: str
+    text: str = Field(min_length=1, max_length=5000)
 
 
 class SearchRequest(BaseModel):
-    question: str
+    question: str = Field(min_length=1, max_length=1000)
     limit: int = Field(default=3, ge=1, le=10)
+
+
+class ReminderRequest(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    details: str = Field(default="", max_length=2000)
+    remind_at: str
 
 
 @app.get("/")
@@ -28,7 +43,7 @@ def home():
 
 
 @app.post("/memories")
-def create_memory(request: MemoryRequest):
+def create_memory_endpoint(request: MemoryRequest):
     memory = request.text.strip()
 
     if not memory:
@@ -61,20 +76,15 @@ def search_memories(request: SearchRequest):
             detail="Search question cannot be empty.",
         )
 
-    # Split common combined questions into separate searches.
-    # Example: "Where is my phone and where is my charger?"
-    # becomes two searches.
     parts = [
         part.strip(" ,?.!;")
         for part in question.split(" and ")
         if part.strip(" ,?.!;")
     ]
 
-    # If the question doesn't contain " and ", search it normally.
     if not parts:
         parts = [question]
 
-    # Store each memory once, keeping its highest similarity score.
     best_results = {}
 
     for part in parts:
@@ -90,14 +100,11 @@ def search_memories(request: SearchRequest):
             ):
                 best_results[text] = score
 
-    # Rank combined results by similarity, highest first.
     ranked_results = sorted(
         best_results.items(),
         key=lambda item: item[1],
         reverse=True,
-    )
-
-    ranked_results = ranked_results[:request.limit]
+    )[:request.limit]
 
     return {
         "question": question,
@@ -108,4 +115,90 @@ def search_memories(request: SearchRequest):
             }
             for text, score in ranked_results
         ],
+    }
+
+
+@app.post("/reminders", status_code=201)
+def create_reminder_endpoint(request: ReminderRequest):
+    title = request.title.strip()
+    details = request.details.strip()
+
+    if not title:
+        raise HTTPException(
+            status_code=400,
+            detail="Reminder title cannot be empty.",
+        )
+
+    try:
+        remind_at = datetime.fromisoformat(
+            request.remind_at.replace("Z", "+00:00")
+        )
+    except ValueError:
+        raise HTTPException(
+            status_code=400,
+            detail="Enter a valid reminder date and time.",
+        )
+
+    if remind_at.tzinfo is None or remind_at.utcoffset() is None:
+        raise HTTPException(
+            status_code=400,
+            detail="The reminder date must include a timezone.",
+        )
+
+    if remind_at <= datetime.now().astimezone():
+        raise HTTPException(
+            status_code=400,
+            detail="Choose a date and time in the future.",
+        )
+
+    reminder = create_reminder(
+        title=title,
+        details=details,
+        remind_at=remind_at.isoformat(),
+    )
+
+    return {
+        "message": "Reminder created successfully.",
+        "reminder": reminder,
+    }
+
+
+@app.get("/reminders")
+def list_reminders_endpoint():
+    reminders = get_reminders()
+
+    return {
+        "count": len(reminders),
+        "reminders": reminders,
+    }
+
+
+@app.patch("/reminders/{reminder_id}/complete")
+def complete_reminder_endpoint(reminder_id: str):
+    reminder = complete_reminder(reminder_id)
+
+    if reminder is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Reminder not found.",
+        )
+
+    return {
+        "message": "Reminder marked as completed.",
+        "reminder": reminder,
+    }
+
+
+@app.delete("/reminders/{reminder_id}")
+def delete_reminder_endpoint(reminder_id: str):
+    deleted = delete_reminder(reminder_id)
+
+    if not deleted:
+        raise HTTPException(
+            status_code=404,
+            detail="Reminder not found.",
+        )
+
+    return {
+        "message": "Reminder deleted successfully.",
     }
