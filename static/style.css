@@ -1,0 +1,200 @@
+
+/* 1. Basic reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. Website colors and shared settings */
+:root {
+    --green: #245c46;
+    --green-dark: #194331;
+    --cream: #f7f6f0;
+    --white: #ffffff;
+    --text: #26352d;
+    --muted: #718078;
+    --border: #e3e8e1;
+    --radius: 16px;
+}
+
+/* 3. Main page */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* 4. Header */
+.header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 20px;
+}
+
+.header .container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.header h1 {
+    color: var(--green);
+    font-size: 28px;
+    letter-spacing: -0.8px;
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 5. Main content container */
+.container {
+    width: min(1000px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+/* 6. Welcome section */
+.intro {
+    padding: 52px 0 30px;
+}
+
+.intro h2 {
+    max-width: 650px;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+/* 7. Memory panels */
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(31, 59, 42, 0.04);
+}
+
+.panel h2 {
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.panel > p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+/* 8. Form fields */
+textarea,
+input[type="text"] {
+    display: block;
+    width: 100%;
+    padding: 15px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fcfcfa;
+    color: var(--text);
+    font: inherit;
+    outline: none;
+    margin-bottom: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+textarea:focus,
+input[type="text"]:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(36, 92, 70, 0.12);
+}
+
+/* 9. Buttons */
+button {
+    display: inline-block;
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: var(--green-dark);
+    transform: translateY(-1px);
+}
+
+button:focus-visible {
+    outline: 3px solid #9cc8ad;
+    outline-offset: 3px;
+}
+
+/* 10. Messages and search results */
+.message {
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+#search-results {
+    margin-top: 22px;
+}
+
+#search-results > * {
+    margin-bottom: 12px;
+}
+
+/* 11. Footer */
+.footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px 20px;
+    font-size: 14px;
+}
+
+/* 12. Phone-friendly layout */
+@media (max-width: 600px) {
+    .container {
+        width: calc(100% - 28px);
+    }
+
+    .header {
+        padding: 20px 0;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .intro {
+        padding: 36px 0 24px;
+    }
+
+    .intro h2 {
+        font-size: 30px;
+    }
+
+    .panel {
+        padding: 20px;
+        border-radius: 13px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
