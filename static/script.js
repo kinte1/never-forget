@@ -186,6 +186,7 @@ reminderForm.addEventListener("submit", async function (event) {
 
         showMessage(reminderMessage, "Reminder created successfully!", "success");
         reminderForm.reset();
+        setMinimumReminderDate();
 
         await loadReminders();
     } catch (error) {
@@ -338,7 +339,7 @@ refreshRemindersButton.addEventListener("click", loadReminders);
 
 
 // ==========================================
-// 8. VOICE INPUT FOR SAVING MEMORIES
+// 8. VOICE INPUT FOR MEMORIES
 // ==========================================
 
 const voiceButton = document.getElementById("voice-button");
@@ -374,11 +375,13 @@ voiceButton.addEventListener("click", function () {
 
     recognition.onresult = function (event) {
         const transcript = event.results[0][0].transcript;
+
         memoryInput.value = memoryInput.value.trim()
             ? `${memoryInput.value.trim()} ${transcript}`
             : transcript;
 
-        voiceStatus.textContent = "Speech captured. Review it, then save your memory.";
+        voiceStatus.textContent =
+            "Speech captured. Review it, then save your memory.";
     };
 
     recognition.onerror = function (event) {
@@ -396,10 +399,71 @@ voiceButton.addEventListener("click", function () {
 
 
 // ==========================================
-// 9. INITIAL PAGE SETUP
+// 9. TEST DESKTOP NOTIFICATIONS
 // ==========================================
 
-// Set the earliest selectable reminder time to now.
+const testNotificationButton =
+    document.getElementById("test-notification");
+
+const notificationStatus =
+    document.getElementById("notification-status");
+
+testNotificationButton.addEventListener("click", async function () {
+    if (!("Notification" in window)) {
+        showMessage(
+            notificationStatus,
+            "Your browser does not support desktop notifications.",
+            "error"
+        );
+        return;
+    }
+
+    try {
+        let permission = Notification.permission;
+
+        if (permission === "default") {
+            permission = await Notification.requestPermission();
+        }
+
+        if (permission !== "granted") {
+            showMessage(
+                notificationStatus,
+                "Notifications are blocked. Allow them in your browser's site settings, then try again.",
+                "error"
+            );
+            return;
+        }
+
+        const notification = new Notification("Never-Forget", {
+            body: "Desktop notifications are working! We'll help you remember what matters.",
+            icon: "/static/favicon.ico",
+            tag: "never-forget-test"
+        });
+
+        notification.onclick = function () {
+            window.focus();
+            notification.close();
+        };
+
+        showMessage(
+            notificationStatus,
+            "Test notification sent. Check your Ubuntu desktop.",
+            "success"
+        );
+    } catch (error) {
+        showMessage(
+            notificationStatus,
+            `Could not show notification: ${error.message}`,
+            "error"
+        );
+    }
+});
+
+
+// ==========================================
+// 10. INITIAL PAGE SETUP
+// ==========================================
+
 function setMinimumReminderDate() {
     const now = new Date();
     now.setMinutes(now.getMinutes() - now.getTimezoneOffset());

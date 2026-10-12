@@ -1,282 +1,352 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta
         name="description"
         content="Never-Forget helps you save personal memories, find important details, and manage reminders."
     >
-
     <title>Never-Forget | Your Personal Memory Assistant</title>
-
     <link rel="stylesheet" href="/static/style.css">
 </head>
 
 <body>
-    <header class="site-header">
-        <div class="container header-inner">
-            <a class="brand" href="/" aria-label="Never-Forget home">
-                <span class="brand-icon" aria-hidden="true">✳</span>
-                <span>
-                    <strong>Never-Forget</strong>
-                    <small>Your personal memory assistant</small>
-                </span>
-            </a>
-
-            <span class="header-status">
-                <span class="status-dot"></span>
-                Your personal space
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="/" aria-label="Never-Forget home">
+            <span class="brand-icon" aria-hidden="true">✳</span>
+            <span>
+                <strong>Never-Forget</strong>
+                <small>Your personal memory assistant</small>
             </span>
+        </a>
+
+        <span class="header-status">
+            <span class="status-dot"></span>
+            Your personal space
+        </span>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- Welcome section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">A LITTLE MORE PEACE OF MIND</span>
+            <h1>Your mind can rest.<br>We've got your memories.</h1>
+            <p>
+                Save the little things, find what matters,
+                and make time for what comes next.
+            </p>
+            <a class="hero-link" href="#save-section">
+                Capture a thought <span aria-hidden="true">↓</span>
+            </a>
         </div>
-    </header>
 
-    <main class="container">
-        <section class="hero">
-            <div class="hero-content">
-                <span class="eyebrow">A LITTLE MORE PEACE OF MIND</span>
+        <div class="hero-art" aria-hidden="true">
+            <div class="art-circle circle-one"></div>
+            <div class="art-circle circle-two"></div>
 
-                <h1>Your mind can rest.<br>We've got your memories.</h1>
-
-                <p>
-                    Save the little things, find what matters, and make
-                    time for what comes next.
-                </p>
-
-                <a class="hero-link" href="#save-section">
-                    Capture a thought <span aria-hidden="true">↓</span>
-                </a>
+            <div class="art-note">
+                <span class="note-icon">✦</span>
+                <p>Little things<br>worth remembering.</p>
+                <span class="note-line"></span>
+                <span class="note-line short"></span>
             </div>
 
-            <div class="hero-art" aria-hidden="true">
-                <div class="art-circle circle-one"></div>
-                <div class="art-circle circle-two"></div>
-                <div class="art-note">
-                    <span class="note-icon">✦</span>
-                    <p>Little things<br>worth remembering.</p>
-                    <span class="note-line"></span>
-                    <span class="note-line short"></span>
-                </div>
-                <span class="art-sparkle sparkle-one">✳</span>
-                <span class="art-sparkle sparkle-two">✦</span>
-            </div>
-        </section>
+            <span class="art-sparkle sparkle-one">✳</span>
+            <span class="art-sparkle sparkle-two">✦</span>
+        </div>
+    </section>
 
-        <section class="welcome-row">
-            <div>
-                <h2>Welcome to your memory space</h2>
-                <p>What would you like to take care of today?</p>
-            </div>
+    <!-- Page introduction -->
+    <section class="welcome-row">
+        <div>
+            <h2>Welcome to your memory space</h2>
+            <p>What would you like to take care of today?</p>
+        </div>
 
-            <span class="private-note">
-                <span aria-hidden="true">🔒</span>
-                Personal memories
+        <span class="private-note">
+            <span aria-hidden="true">🔒</span>
+            Personal memories
+        </span>
+    </section>
+
+    <!-- Quick navigation -->
+    <section class="feature-grid" aria-label="Your tools">
+
+        <a class="feature-card" href="#save-section">
+            <span class="feature-icon memory-icon" aria-hidden="true">✎</span>
+            <span>
+                <strong>Save a thought</strong>
+                <small>Write it or say it out loud</small>
             </span>
-        </section>
+            <span class="feature-arrow" aria-hidden="true">↗</span>
+        </a>
 
-        <section class="feature-grid" aria-label="Your tools">
-            <a class="feature-card" href="#save-section">
-                <span class="feature-icon memory-icon" aria-hidden="true">✎</span>
-                <span>
-                    <strong>Save a thought</strong>
-                    <small>Write it or say it out loud</small>
-                </span>
-                <span class="feature-arrow" aria-hidden="true">↗</span>
-            </a>
+        <a class="feature-card" href="#search-section">
+            <span class="feature-icon search-icon" aria-hidden="true">⌕</span>
+            <span>
+                <strong>Find a memory</strong>
+                <small>Ask in your own words</small>
+            </span>
+            <span class="feature-arrow" aria-hidden="true">↗</span>
+        </a>
 
-            <a class="feature-card" href="#search-section">
-                <span class="feature-icon search-icon" aria-hidden="true">⌕</span>
-                <span>
-                    <strong>Find a memory</strong>
-                    <small>Ask in your own words</small>
-                </span>
-                <span class="feature-arrow" aria-hidden="true">↗</span>
-            </a>
+        <a class="feature-card" href="#reminders-section">
+            <span class="feature-icon reminder-icon" aria-hidden="true">◷</span>
+            <span>
+                <strong>Plan a reminder</strong>
+                <small>Keep important things in view</small>
+            </span>
+            <span class="feature-arrow" aria-hidden="true">↗</span>
+        </a>
 
-            <a class="feature-card" href="#reminders-section">
-                <span class="feature-icon reminder-icon" aria-hidden="true">◷</span>
-                <span>
-                    <strong>Plan a reminder</strong>
-                    <small>Keep important things in view</small>
-                </span>
-                <span class="feature-arrow" aria-hidden="true">↗</span>
-            </a>
-        </section>
+    </section>
 
-        <div class="workspace">
-            <div class="main-column">
-                <section class="panel" id="save-section">
-                    <div class="section-heading">
-                        <div>
-                            <span class="section-label">YOUR MEMORY BANK</span>
-                            <h2>Save a memory</h2>
-                            <p>Big moments or small details — they're all worth keeping.</p>
-                        </div>
+    <div class="workspace">
 
-                        <span class="heading-icon" aria-hidden="true">✧</span>
+        <div class="main-column">
+
+            <!-- Save memory -->
+            <section class="panel" id="save-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">YOUR MEMORY BANK</span>
+                        <h2>Save a memory</h2>
+                        <p>
+                            Big moments or small details —
+                            they're all worth keeping.
+                        </p>
                     </div>
+                    <span class="heading-icon" aria-hidden="true">✧</span>
+                </div>
 
-                    <form id="save-form">
-                        <label for="memory-input">What would you like to remember?</label>
+                <form id="save-form">
+                    <label for="memory-input">
+                        What would you like to remember?
+                    </label>
 
-                        <textarea
-                            id="memory-input"
-                            name="text"
-                            rows="4"
-                            maxlength="5000"
-                            placeholder="Example: I kept my baby book on top of the cabinet."
-                            required
-                        ></textarea>
+                    <textarea
+                        id="memory-input"
+                        name="text"
+                        rows="4"
+                        maxlength="5000"
+                        placeholder="Example: I kept my baby book on top of the cabinet."
+                        required
+                    ></textarea>
 
-                        <div class="voice-row">
-                            <button
-                                type="button"
-                                class="button button-secondary voice-button"
-                                id="voice-button"
-                            >
-                                <span aria-hidden="true">🎙</span>
-                                <span id="voice-button-label">Speak a memory</span>
-                            </button>
-
-                            <span id="voice-status" class="helper-text" aria-live="polite">
-                                Or type your memory above.
-                            </span>
-                        </div>
-
-                        <p id="save-message" class="message" role="status" aria-live="polite"></p>
-
-                        <button type="submit" class="button button-primary">
-                            Save memory <span aria-hidden="true">→</span>
-                        </button>
-                    </form>
-                </section>
-
-                <section class="panel" id="search-section">
-                    <div class="section-heading">
-                        <div>
-                            <span class="section-label">FIND IT AGAIN</span>
-                            <h2>Find a memory</h2>
-                            <p>You don't need to remember the exact words you used.</p>
-                        </div>
-
-                        <span class="heading-icon" aria-hidden="true">⌕</span>
-                    </div>
-
-                    <form id="search-form">
-                        <label for="search-input">What are you looking for?</label>
-
-                        <div class="search-row">
-                            <input
-                                type="text"
-                                id="search-input"
-                                name="question"
-                                maxlength="1000"
-                                placeholder="Where did I keep my baby book?"
-                                required
-                            >
-
-                            <button type="submit" class="button button-primary">
-                                Search
-                            </button>
-                        </div>
-                    </form>
-
-                    <div id="search-results" class="results-list" aria-live="polite"></div>
-                </section>
-            </div>
-
-            <aside class="side-column">
-                <section class="panel reminder-panel" id="reminders-section">
-                    <div class="section-heading">
-                        <div>
-                            <span class="section-label">MAKE TIME FOR WHAT MATTERS</span>
-                            <h2>Your reminders</h2>
-                        </div>
-
-                        <span class="heading-icon" aria-hidden="true">◷</span>
-                    </div>
-
-                    <p class="panel-description">
-                        Give an important task or occasion a place on your calendar.
-                    </p>
-
-                    <form id="reminder-form">
-                        <label for="reminder-title">Reminder title</label>
-
-                        <input
-                            type="text"
-                            id="reminder-title"
-                            name="title"
-                            maxlength="200"
-                            placeholder="Example: Call Mum"
-                            required
-                        >
-
-                        <label for="reminder-details">Extra details <span class="optional">(optional)</span></label>
-
-                        <textarea
-                            id="reminder-details"
-                            name="details"
-                            rows="2"
-                            maxlength="2000"
-                            placeholder="Anything else you want to remember?"
-                        ></textarea>
-
-                        <label for="reminder-date">Date and time</label>
-
-                        <input
-                            type="datetime-local"
-                            id="reminder-date"
-                            name="remind_at"
-                            required
-                        >
-
-                        <p id="reminder-message" class="message" role="status" aria-live="polite"></p>
-
-                        <button type="submit" class="button button-primary button-full">
-                            Create reminder <span aria-hidden="true">+</span>
-                        </button>
-                    </form>
-
-                    <div class="reminders-divider"></div>
-
-                    <div class="reminders-heading">
-                        <h3>Upcoming reminders</h3>
+                    <div class="voice-row">
                         <button
                             type="button"
-                            id="refresh-reminders"
-                            class="text-button"
+                            class="button button-secondary voice-button"
+                            id="voice-button"
                         >
-                            Refresh
+                            <span aria-hidden="true">🎙</span>
+                            <span id="voice-button-label">Speak a memory</span>
+                        </button>
+
+                        <span
+                            id="voice-status"
+                            class="helper-text"
+                            aria-live="polite"
+                        >
+                            Or type your memory above.
+                        </span>
+                    </div>
+
+                    <p
+                        id="save-message"
+                        class="message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                    <button type="submit" class="button button-primary">
+                        Save memory <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Search memories -->
+            <section class="panel" id="search-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">FIND IT AGAIN</span>
+                        <h2>Find a memory</h2>
+                        <p>
+                            You don't need to remember the exact
+                            words you used.
+                        </p>
+                    </div>
+                    <span class="heading-icon" aria-hidden="true">⌕</span>
+                </div>
+
+                <form id="search-form">
+                    <label for="search-input">
+                        What are you looking for?
+                    </label>
+
+                    <div class="search-row">
+                        <input
+                            type="text"
+                            id="search-input"
+                            name="question"
+                            maxlength="1000"
+                            placeholder="Where did I keep my baby book?"
+                            required
+                        >
+
+                        <button type="submit" class="button button-primary">
+                            Search
                         </button>
                     </div>
+                </form>
 
-                    <div id="reminder-list" class="reminder-list" aria-live="polite">
-                        <p class="empty-state">Your reminders will appear here.</p>
+                <div
+                    id="search-results"
+                    class="results-list"
+                    aria-live="polite"
+                ></div>
+            </section>
+
+        </div>
+
+        <aside class="side-column">
+
+            <!-- Reminder management -->
+            <section class="panel reminder-panel" id="reminders-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">
+                            MAKE TIME FOR WHAT MATTERS
+                        </span>
+                        <h2>Your reminders</h2>
                     </div>
-                </section>
+                    <span class="heading-icon" aria-hidden="true">◷</span>
+                </div>
 
-                <section class="gentle-note">
-                    <span class="gentle-note-icon" aria-hidden="true">✿</span>
-                    <h3>One thing at a time.</h3>
-                    <p>
-                        You don't have to keep everything in your head.
-                        Let Never-Forget help you keep track.
+                <p class="panel-description">
+                    Give an important task or occasion a place on your calendar.
+                </p>
+
+                <form id="reminder-form">
+                    <label for="reminder-title">Reminder title</label>
+
+                    <input
+                        type="text"
+                        id="reminder-title"
+                        name="title"
+                        maxlength="200"
+                        placeholder="Example: Call Mum"
+                        required
+                    >
+
+                    <label for="reminder-details">
+                        Extra details <span class="optional">(optional)</span>
+                    </label>
+
+                    <textarea
+                        id="reminder-details"
+                        name="details"
+                        rows="2"
+                        maxlength="2000"
+                        placeholder="Anything else you want to remember?"
+                    ></textarea>
+
+                    <label for="reminder-date">Date and time</label>
+
+                    <input
+                        type="datetime-local"
+                        id="reminder-date"
+                        name="remind_at"
+                        required
+                    >
+
+                    <p
+                        id="reminder-message"
+                        class="message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                    <button
+                        type="submit"
+                        class="button button-primary button-full"
+                    >
+                        Create reminder <span aria-hidden="true">+</span>
+                    </button>
+                </form>
+
+                <div class="reminders-divider"></div>
+
+                <div class="reminders-heading">
+                    <h3>Upcoming reminders</h3>
+
+                    <button
+                        type="button"
+                        id="refresh-reminders"
+                        class="text-button"
+                    >
+                        Refresh
+                    </button>
+                </div>
+
+                <!-- Desktop notification test -->
+                <div class="notification-test">
+                    <p>Want to check desktop alerts?</p>
+
+                    <button
+                        type="button"
+                        id="test-notification"
+                        class="button button-secondary"
+                    >
+                        Test desktop notification
+                    </button>
+
+                    <p
+                        id="notification-status"
+                        class="message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+                </div>
+
+                <!-- Reminders are inserted here by JavaScript -->
+                <div
+                    id="reminder-list"
+                    class="reminder-list"
+                    aria-live="polite"
+                >
+                    <p class="empty-state">
+                        Your reminders will appear here.
                     </p>
-                </section>
-            </aside>
-        </div>
-    </main>
+                </div>
+            </section>
 
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <strong>Never-Forget</strong>
-            <p>A little more space in your mind, every day.</p>
-        </div>
-    </footer>
+            <!-- Gentle encouragement -->
+            <section class="gentle-note">
+                <span class="gentle-note-icon" aria-hidden="true">✿</span>
+                <h3>One thing at a time.</h3>
+                <p>
+                    You don't have to keep everything in your head.
+                    Let Never-Forget help you keep track.
+                </p>
+            </section>
 
-    <script src="/static/script.js"></script>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <strong>Never-Forget</strong>
+        <p>A little more space in your mind, every day.</p>
+    </div>
+</footer>
+
+<script src="/static/script.js"></script>
 </body>
 </html>
