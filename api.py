@@ -1,29 +1,29 @@
+
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
-from memory_store import save_memory, find_memory
+from memory_store import find_memory, save_memory
 
-app = FastAPI(
-    title="Never-Forget API",
-    description="Save and retrieve personal memories.",
-    version="1.0.0",
-)
+
+app = FastAPI(title="Never-Forget API")
+
 app.mount("/static", StaticFiles(directory="static"), name="static")
+
 
 class MemoryRequest(BaseModel):
     text: str
 
 
-
 class SearchRequest(BaseModel):
     question: str
-    limit: int = 3
+    limit: int = Field(default=3, ge=1, le=10)
 
 
 @app.get("/")
 def home():
+    from fastapi.responses import FileResponse
+
     return FileResponse("static/index.html")
 
 
@@ -41,13 +41,13 @@ def create_memory(request: MemoryRequest):
 
     if not saved:
         return {
-            "message": "Memory already exists.",
             "saved": False,
+            "message": "This memory already exists.",
         }
 
     return {
-        "message": "Memory saved successfully.",
         "saved": True,
+        "message": "Memory saved successfully.",
     }
 
 
@@ -61,28 +61,51 @@ def search_memories(request: SearchRequest):
             detail="Search question cannot be empty.",
         )
 
-    if not 1 <= request.limit <= 10:
-        raise HTTPException(
-            status_code=400,
-            detail="Limit must be between 1 and 10.",
-        )
-
-
-
-    results = find_memory(question, limit=request.limit)
-
-    # Only return memories with a similarity score of 0.5 or higher
-    filtered_results = [
-        (score, text)
-        for score, text in results
-        if score >= 0.5
+    # Split common combined questions into separate searches.
+    # Example: "Where is my phone and where is my charger?"
+    # becomes two searches.
+    parts = [
+        part.strip(" ,?.!;")
+        for part in question.split(" and ")
+        if part.strip(" ,?.!;")
     ]
+
+    # If the question doesn't contain " and ", search it normally.
+    if not parts:
+        parts = [question]
+
+    # Store each memory once, keeping its highest similarity score.
+    best_results = {}
+
+    for part in parts:
+        results = find_memory(part, limit=10)
+
+        for score, text in results:
+            if score < 0.5:
+                continue
+
+            if (
+                text not in best_results
+                or score > best_results[text]
+            ):
+                best_results[text] = score
+
+    # Rank combined results by similarity, highest first.
+    ranked_results = sorted(
+        best_results.items(),
+        key=lambda item: item[1],
+        reverse=True,
+    )
+
+    ranked_results = ranked_results[:request.limit]
 
     return {
         "question": question,
         "results": [
-            {"score": float(score), "text": text}
-            for score, text in filtered_results
+            {
+                "score": float(score),
+                "text": text,
+            }
+            for text, score in ranked_results
         ],
     }
-
