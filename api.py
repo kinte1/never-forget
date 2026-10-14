@@ -1,17 +1,20 @@
 
 from datetime import datetime
-from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from memory_store import find_memory, save_memory
 from reminder_store import (
-    create_reminder,
-    get_reminders,
+    ALLOWED_RETENTION_DAYS,
     complete_reminder,
+    create_reminder,
     delete_reminder,
+    get_reminders,
+    get_retention_days,
+    set_retention_days,
 )
 
 
@@ -35,10 +38,12 @@ class ReminderRequest(BaseModel):
     remind_at: str
 
 
+class ReminderSettingsRequest(BaseModel):
+    retention_days: int
+
+
 @app.get("/")
 def home():
-    from fastapi.responses import FileResponse
-
     return FileResponse("static/index.html")
 
 
@@ -94,10 +99,7 @@ def search_memories(request: SearchRequest):
             if score < 0.5:
                 continue
 
-            if (
-                text not in best_results
-                or score > best_results[text]
-            ):
+            if text not in best_results or score > best_results[text]:
                 best_results[text] = score
 
     ranked_results = sorted(
@@ -109,10 +111,7 @@ def search_memories(request: SearchRequest):
     return {
         "question": question,
         "results": [
-            {
-                "score": float(score),
-                "text": text,
-            }
+            {"score": float(score), "text": text}
             for text, score in ranked_results
         ],
     }
@@ -201,4 +200,30 @@ def delete_reminder_endpoint(reminder_id: str):
 
     return {
         "message": "Reminder deleted successfully.",
+    }
+
+
+@app.get("/reminder-settings")
+def get_reminder_settings_endpoint():
+    return {
+        "retention_days": get_retention_days(),
+        "allowed_retention_days": list(ALLOWED_RETENTION_DAYS),
+    }
+
+
+@app.put("/reminder-settings")
+def update_reminder_settings_endpoint(
+    request: ReminderSettingsRequest,
+):
+    try:
+        retention_days = set_retention_days(request.retention_days)
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error),
+        ) from error
+
+    return {
+        "message": "Reminder retention settings updated successfully.",
+        "retention_days": retention_days,
     }
