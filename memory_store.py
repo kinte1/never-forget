@@ -1,5 +1,6 @@
 MEMORY_FILE = "data/memories.json"
 import json
+from pathlib import Path
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -21,7 +22,13 @@ def create_embedding(text):
 
 
 def load_memories():
-     with open(MEMORY_FILE, "r") as file:
+    memory_path = Path(MEMORY_FILE)
+    memory_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if not memory_path.exists():
+        memory_path.write_text("[]", encoding="utf-8")
+
+    with memory_path.open("r", encoding="utf-8") as file:
         return json.load(file)
 
 
