@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 from memory_store import find_memory, save_memory
 from reminder_store import (
     ALLOWED_RETENTION_DAYS,
+    InvalidRetentionValue,
     complete_reminder,
     create_reminder,
     delete_reminder,
@@ -205,10 +206,16 @@ def delete_reminder_endpoint(reminder_id: str):
 
 @app.get("/reminder-settings")
 def get_reminder_settings_endpoint():
-    return {
-        "retention_days": get_retention_days(),
-        "allowed_retention_days": list(ALLOWED_RETENTION_DAYS),
-    }
+    try:
+        return {
+            "retention_days": get_retention_days(),
+            "allowed_retention_days": list(ALLOWED_RETENTION_DAYS),
+        }
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to access reminder settings.",
+        ) from error
 
 
 @app.put("/reminder-settings")
@@ -217,10 +224,15 @@ def update_reminder_settings_endpoint(
 ):
     try:
         retention_days = set_retention_days(request.retention_days)
-    except ValueError as error:
+    except InvalidRetentionValue as error:
         raise HTTPException(
             status_code=400,
             detail=str(error),
+        ) from error
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to update reminder settings.",
         ) from error
 
     return {
