@@ -291,7 +291,7 @@ button:disabled {
     font-size: 14px;
 }
 
-.private-note {
+.prototype-note {
     display: inline-flex;
     align-items: center;
     gap: 7px;
@@ -880,7 +880,7 @@ button:focus-visible {
         font-size: 12px;
     }
 
-    .private-note {
+    .prototype-note {
         display: none;
     }
 
