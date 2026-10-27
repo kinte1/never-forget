@@ -207,10 +207,129 @@ reminderForm.addEventListener("submit", async function (event) {
 // ==========================================
 
 const reminderList = document.getElementById("reminder-list");
-const refreshRemindersButton = document.getElementById("refresh-reminders");
+const completedReminderList =
+    document.getElementById("completed-reminder-list");
+const refreshRemindersButton =
+    document.getElementById("refresh-reminders");
+
+
+function formatReminderDate(value) {
+    const parsedDate = new Date(value);
+
+    return Number.isNaN(parsedDate.getTime())
+        ? value
+        : parsedDate.toLocaleString();
+}
+
+
+function createReminderCard(reminder, isCompleted) {
+    const card = document.createElement("article");
+    card.className = "reminder-card";
+
+    if (isCompleted) {
+        card.classList.add("completed");
+    }
+
+    const title = document.createElement("h4");
+    title.textContent = reminder.title;
+
+    const date = document.createElement("p");
+    date.className = "reminder-date";
+    date.textContent =
+        `Scheduled: ${formatReminderDate(reminder.remind_at)}`;
+
+    card.append(title, date);
+
+    if (reminder.details) {
+        const details = document.createElement("p");
+        details.className = "reminder-details";
+        details.textContent = reminder.details;
+        card.appendChild(details);
+    }
+
+    const status = document.createElement("p");
+    status.className = "reminder-status";
+    status.textContent = isCompleted ? "Completed" : "Upcoming";
+    card.appendChild(status);
+
+    if (isCompleted && reminder.completed_at) {
+        const completedDate = document.createElement("p");
+        completedDate.className = "reminder-date";
+        completedDate.textContent =
+            `Finished: ${formatReminderDate(reminder.completed_at)}`;
+        card.appendChild(completedDate);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "reminder-actions";
+
+    if (!isCompleted) {
+        const completeButton = document.createElement("button");
+        completeButton.type = "button";
+        completeButton.className = "text-button";
+        completeButton.textContent = "Mark complete";
+
+        completeButton.addEventListener("click", async function () {
+            completeButton.disabled = true;
+
+            await updateReminder(
+                `/reminders/${encodeURIComponent(reminder.id)}/complete`,
+                "PATCH"
+            );
+        });
+
+        actions.appendChild(completeButton);
+    }
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "text-button delete-button";
+    deleteButton.textContent = "Delete";
+
+    deleteButton.addEventListener("click", async function () {
+        const confirmed = window.confirm(
+            `Permanently delete the reminder "${reminder.title}"?`
+        );
+
+        if (confirmed) {
+            deleteButton.disabled = true;
+
+            await updateReminder(
+                `/reminders/${encodeURIComponent(reminder.id)}`,
+                "DELETE"
+            );
+        }
+    });
+
+    actions.appendChild(deleteButton);
+    card.appendChild(actions);
+
+    return card;
+}
+
+
+function displayReminderGroup(container, reminders, emptyMessage) {
+    container.replaceChildren();
+
+    if (reminders.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = emptyMessage;
+        container.appendChild(empty);
+        return;
+    }
+
+    reminders.forEach(function (reminder) {
+        container.appendChild(
+            createReminderCard(reminder, Boolean(reminder.completed))
+        );
+    });
+}
+
 
 async function loadReminders() {
     reminderList.textContent = "Loading reminders...";
+    completedReminderList.textContent = "Loading archive...";
 
     try {
         const response = await fetch("/reminders");
@@ -220,96 +339,42 @@ async function loadReminders() {
             throw new Error(data.detail || "Could not load reminders.");
         }
 
-        reminderList.replaceChildren();
+        const upcoming = data.reminders.filter(
+            reminder => !reminder.completed
+        );
 
-        if (data.reminders.length === 0) {
-            const empty = document.createElement("p");
-            empty.className = "empty-state";
-            empty.textContent = "No reminders yet. Create one above.";
-            reminderList.appendChild(empty);
-            return;
-        }
+        const completed = data.reminders.filter(
+            reminder => Boolean(reminder.completed)
+        );
 
-        data.reminders.forEach(function (reminder) {
-            const card = document.createElement("article");
-            card.className = "reminder-card";
+        displayReminderGroup(
+            reminderList,
+            upcoming,
+            "No upcoming reminders. Create one above."
+        );
 
-            const title = document.createElement("h4");
-            title.textContent = reminder.title;
-
-            const date = document.createElement("p");
-            date.className = "reminder-date";
-
-            const parsedDate = new Date(reminder.remind_at);
-            date.textContent = Number.isNaN(parsedDate.getTime())
-                ? reminder.remind_at
-                : parsedDate.toLocaleString();
-
-            card.append(title, date);
-
-            if (reminder.details) {
-                const details = document.createElement("p");
-                details.className = "reminder-details";
-                details.textContent = reminder.details;
-                card.appendChild(details);
-            }
-
-            const status = document.createElement("p");
-            status.className = "reminder-status";
-            status.textContent = reminder.completed ? "Completed" : "Upcoming";
-            card.appendChild(status);
-
-            const actions = document.createElement("div");
-            actions.className = "reminder-actions";
-
-            if (!reminder.completed) {
-                const completeButton = document.createElement("button");
-                completeButton.type = "button";
-                completeButton.className = "text-button";
-                completeButton.textContent = "Mark complete";
-
-                completeButton.addEventListener("click", async function () {
-                    await updateReminder(
-                        `/reminders/${encodeURIComponent(reminder.id)}/complete`,
-                        "PATCH"
-                    );
-                });
-
-                actions.appendChild(completeButton);
-            }
-
-            const deleteButton = document.createElement("button");
-            deleteButton.type = "button";
-            deleteButton.className = "text-button delete-button";
-            deleteButton.textContent = "Delete";
-
-            deleteButton.addEventListener("click", async function () {
-                const confirmed = window.confirm(
-                    `Delete the reminder "${reminder.title}"?`
-                );
-
-                if (confirmed) {
-                    await updateReminder(
-                        `/reminders/${encodeURIComponent(reminder.id)}`,
-                        "DELETE"
-                    );
-                }
-            });
-
-            actions.appendChild(deleteButton);
-            card.appendChild(actions);
-            reminderList.appendChild(card);
-        });
+        displayReminderGroup(
+            completedReminderList,
+            completed,
+            "No completed reminders yet."
+        );
     } catch (error) {
         reminderList.replaceChildren();
+        completedReminderList.replaceChildren();
 
         const errorMessage = document.createElement("p");
         errorMessage.className = "empty-state";
-        errorMessage.textContent = `Could not load reminders: ${error.message}`;
+        errorMessage.textContent =
+            `Could not load reminders: ${error.message}`;
         reminderList.appendChild(errorMessage);
+
+        const archiveError = document.createElement("p");
+        archiveError.className = "empty-state";
+        archiveError.textContent =
+            "The completed archive could not be loaded.";
+        completedReminderList.appendChild(archiveError);
     }
 }
-
 
 // ==========================================
 // 6. COMPLETE OR DELETE A REMINDER
@@ -336,6 +401,127 @@ async function updateReminder(url, method) {
 // ==========================================
 
 refreshRemindersButton.addEventListener("click", loadReminders);
+
+
+// ==========================================
+// 8. ARCHIVE RETENTION SETTINGS
+// ==========================================
+
+const retentionDaysSelect = document.getElementById("retention-days");
+const saveRetentionButton =
+    document.getElementById("save-retention-settings");
+const retentionMessage = document.getElementById("retention-message");
+
+const allowedRetentionDays = [7, 14, 30, 60, 90];
+let currentRetentionDays = 30;
+
+
+async function loadRetentionSettings() {
+    try {
+        const response = await fetch("/reminder-settings");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || "Could not load archive settings."
+            );
+        }
+
+        const savedDays = Number(data.retention_days);
+
+        if (!allowedRetentionDays.includes(savedDays)) {
+            throw new Error("The server returned an unsupported retention period.");
+        }
+
+        currentRetentionDays = savedDays;
+        retentionDaysSelect.value = String(savedDays);
+
+        showMessage(
+            retentionMessage,
+            `Your archive currently keeps completed reminders for ${savedDays} days.`,
+            "success"
+        );
+    } catch (error) {
+        showMessage(
+            retentionMessage,
+            `Could not load archive settings: ${error.message}`,
+            "error"
+        );
+    }
+}
+
+
+saveRetentionButton.addEventListener("click", async function () {
+    const selectedDays = Number(retentionDaysSelect.value);
+
+    if (!allowedRetentionDays.includes(selectedDays)) {
+        showMessage(
+            retentionMessage,
+            "Please choose one of the available retention periods.",
+            "error"
+        );
+        return;
+    }
+
+    if (selectedDays < currentRetentionDays) {
+        const confirmed = window.confirm(
+            `You are changing archive retention from ${currentRetentionDays} days to ${selectedDays} days.\n\n` +
+            "Completed reminders older than the new period may be permanently deleted. " +
+            "This cannot be undone. Do you want to continue?"
+        );
+
+        if (!confirmed) {
+            retentionDaysSelect.value = String(currentRetentionDays);
+            showMessage(
+                retentionMessage,
+                "Your existing archive setting has been kept.",
+                "success"
+            );
+            return;
+        }
+    }
+
+    saveRetentionButton.disabled = true;
+    saveRetentionButton.textContent = "Saving...";
+
+    try {
+        const response = await fetch("/reminder-settings", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ retention_days: selectedDays })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.detail || "Could not save archive settings."
+            );
+        }
+
+        currentRetentionDays = Number(data.retention_days);
+        retentionDaysSelect.value = String(currentRetentionDays);
+
+        showMessage(
+            retentionMessage,
+            `Archive settings saved. Completed reminders are kept for ${currentRetentionDays} days.`,
+            "success"
+        );
+
+        await loadReminders();
+    } catch (error) {
+        retentionDaysSelect.value = String(currentRetentionDays);
+
+        showMessage(
+            retentionMessage,
+            `Could not save archive settings: ${error.message}`,
+            "error"
+        );
+    } finally {
+        saveRetentionButton.disabled = false;
+        saveRetentionButton.textContent = "Save archive settings";
+    }
+});
 
 
 // ==========================================
@@ -472,3 +658,4 @@ function setMinimumReminderDate() {
 
 setMinimumReminderDate();
 loadReminders();
+loadRetentionSettings();
