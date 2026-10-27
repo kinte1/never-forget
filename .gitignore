@@ -3,3 +3,8 @@ data/memories.json
 __pycache__/
 data/memories.json.backup
 data/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
